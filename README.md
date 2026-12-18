@@ -56,7 +56,10 @@ let param = {
   actId: '',
   ext: '',
   position: '',
-  customParams: {},
+  customParams: {
+    positionId: '',
+    subUnionId: '',
+  },
 };
 
 // 初始化
