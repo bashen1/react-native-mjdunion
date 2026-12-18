@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2.0.2
+
+- Android支持自定义参数设置传入
+
 ## 2.0.1
 
 - 升级Android SDK至3.6.1
