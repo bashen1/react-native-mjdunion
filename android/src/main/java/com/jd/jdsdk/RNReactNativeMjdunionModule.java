@@ -101,6 +101,7 @@ public class RNReactNativeMjdunionModule extends ReactContextBaseJavaModule {
             return;
         }
         String url = data.getString("url");
+        putAttachParameter(data);
 
         mKelperTask = KeplerApiManager.getWebViewService()
                 .openAppWebViewPageJXLite(reactContext, url, mKeplerAttachParameter,
@@ -141,6 +142,7 @@ public class RNReactNativeMjdunionModule extends ReactContextBaseJavaModule {
             return;
         }
         String url = data.getString("url");
+        putAttachParameter(data);
 
         mKelperTask = KeplerApiManager.getWebViewService()
             .openAppWebViewPageJX(reactContext, url, mKeplerAttachParameter,
@@ -182,6 +184,8 @@ public class RNReactNativeMjdunionModule extends ReactContextBaseJavaModule {
             return;
         }
         String url = data.getString("url");
+        putAttachParameter(data);
+        
         mKelperTask = KeplerApiManager.getWebViewService()
             .openAppWebViewPage(reactContext, url, mKeplerAttachParameter,
                 new OpenAppAction() {
@@ -205,5 +209,30 @@ public class RNReactNativeMjdunionModule extends ReactContextBaseJavaModule {
                         p.resolve(map);
                     };
                 });
+    }
+
+    /**
+     * 设置附加参数：将 customParams 对象中的所有字段加入 KeplerAttachParameter
+     * 传入 positionId、subUnionId
+     */
+    private void putAttachParameter(ReadableMap data) {
+        mKeplerAttachParameter.reset();
+        try {
+            ReadableMap customParams = data.getMap("customParams");
+            if (customParams != null) {
+                ReadableMapKeySetIterator iterator = customParams.keySetIterator();
+                while (iterator.hasNextKey()) {
+                    String key = iterator.nextKey();
+                    if (customParams.getType(key) == ReadableType.String) {
+                        String value = customParams.getString(key);
+                        if (value != null) {
+                            mKeplerAttachParameter.putKeplerAttachParameter(key, value);
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
